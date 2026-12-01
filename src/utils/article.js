@@ -11,27 +11,44 @@ export function contentState({ loading, error, items }) {
 }
 
 /**
- * Converts plain-text content (one point per line) into an HTML bullet list.
- * If the content already contains HTML tags (from a rich-text editor), it is
- * returned as-is so existing formatted articles are unaffected.
+ * Converts plain-text content into HTML for display in the article page.
+ *
+ * Rules:
+ *  - If the content already has HTML tags (rich-text editor), return as-is.
+ *  - A blank line between points = paragraph break → each group of lines
+ *    becomes its own <ul> block, giving a visible gap between sections.
+ *  - Consecutive non-empty lines inside one group = bullet points (<li>).
+ *  - A group with only one line becomes a <p> (no lone bullet).
  */
 export function formatArticleContent(content) {
   if (!content) return ''
 
-  // If the content already has HTML tags, trust it and return as-is.
+  // Already HTML — return untouched so existing articles are unaffected.
   if (/<[a-z][\s\S]*>/i.test(content)) return content
 
-  // Split on newlines, strip empty lines, and wrap each point in <li>.
-  const lines = content
+  // Split into groups separated by one or more blank lines.
+  const groups = content
     .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0)
+    .reduce((acc, line) => {
+      const trimmed = line.trim()
+      if (trimmed === '') {
+        // blank line → start a new group
+        if (acc[acc.length - 1]?.length > 0) acc.push([])
+      } else {
+        if (acc.length === 0) acc.push([])
+        acc[acc.length - 1].push(trimmed)
+      }
+      return acc
+    }, [])
+    .filter((g) => g.length > 0)
 
-  if (lines.length === 0) return ''
+  if (groups.length === 0) return ''
 
-  // Single line: just return it as a paragraph so it doesn't become a lone bullet.
-  if (lines.length === 1) return `<p>${lines[0]}</p>`
-
-  const items = lines.map((line) => `<li>${line}</li>`).join('\n')
-  return `<ul>\n${items}\n</ul>`
+  return groups
+    .map((group) => {
+      if (group.length === 1) return `<p>${group[0]}</p>`
+      const items = group.map((line) => `<li>${line}</li>`).join('\n')
+      return `<ul>\n${items}\n</ul>`
+    })
+    .join('\n')
 }
