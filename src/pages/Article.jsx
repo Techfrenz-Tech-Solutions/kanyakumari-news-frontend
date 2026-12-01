@@ -8,6 +8,7 @@ import { timeAgo, formatNumber } from '../utils/format.js'
 import { useLang } from '../context/LanguageContext.jsx'
 import { ApiErrorState } from '../components/ui/ApiState.jsx'
 import { applyArticleMetadata, buildArticleMetadata, pageCanonical, restoreHomeMetadata } from '../utils/seo.js'
+import { formatArticleContent } from '../utils/article.js'
 
 const IMAGE_FALLBACK = '/news-placeholder.svg'
 const VIDEO_EXT_RE = /\.(mp4|webm|mov)(\?|#|$)/i
@@ -153,7 +154,7 @@ export default function Article() {
 
           {/* Body text */}
           {/* Content is trusted only after the backend's Admin -> sanitizer -> DB -> public API boundary. */}
-          <div className="article-content mt-6 text-ink leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: contentOf(article) || '' }} />
+          <div className="article-content mt-6 text-ink leading-relaxed text-base" dangerouslySetInnerHTML={{ __html: formatArticleContent(contentOf(article)) }} />
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mt-6">
