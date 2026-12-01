@@ -53,17 +53,13 @@
 }
 
 /* ── Article body styles ── */
-.article-content > * + * { margin-top: 1.75rem; }
+.article-content > * + * { margin-top: 1.1rem; }
 .article-content h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
 .article-content h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
-.article-content p { margin-bottom: 1.75rem; }
-.article-content ul { list-style: none; padding-left: 0; margin-bottom: 1.75rem; }
-.article-content ul li {
-  position: relative;
-  padding-left: 1.5rem;
-  margin-bottom: 1.1rem;
-  line-height: 1.75;
-}
+.article-content p { line-height: 1.85; }
+.article-content p.content-gap { margin-top: 1.5rem; }
+.article-content ul { list-style: none; padding-left: 0; }
+.article-content ul li { position: relative; padding-left: 1.5rem; margin-bottom: 1.1rem; line-height: 1.75; }
 .article-content ul li:last-child { margin-bottom: 0; }
 .article-content ul li::before {
   content: '';

@@ -15,10 +15,9 @@ export function contentState({ loading, error, items }) {
  *
  * Rules:
  *  - If the content already has HTML tags (rich-text editor), return as-is.
- *  - A blank line between points = paragraph break → each group of lines
- *    becomes its own <ul> block, giving a visible gap between sections.
- *  - Consecutive non-empty lines inside one group = bullet points (<li>).
- *  - A group with only one line becomes a <p> (no lone bullet).
+ *  - Every non-empty line becomes its own <p> paragraph.
+ *  - Blank lines between lines produce a visible gap (empty <p> with spacing).
+ *  - No bullet points or list elements are used.
  */
 export function formatArticleContent(content) {
   if (!content) return ''
@@ -26,29 +25,13 @@ export function formatArticleContent(content) {
   // Already HTML — return untouched so existing articles are unaffected.
   if (/<[a-z][\s\S]*>/i.test(content)) return content
 
-  // Split into groups separated by one or more blank lines.
-  const groups = content
+  return content
     .split(/\r?\n/)
-    .reduce((acc, line) => {
+    .map((line) => {
       const trimmed = line.trim()
-      if (trimmed === '') {
-        // blank line → start a new group
-        if (acc[acc.length - 1]?.length > 0) acc.push([])
-      } else {
-        if (acc.length === 0) acc.push([])
-        acc[acc.length - 1].push(trimmed)
-      }
-      return acc
-    }, [])
-    .filter((g) => g.length > 0)
-
-  if (groups.length === 0) return ''
-
-  return groups
-    .map((group) => {
-      if (group.length === 1) return `<p>${group[0]}</p>`
-      const items = group.map((line) => `<li>${line}</li>`).join('\n')
-      return `<ul>\n${items}\n</ul>`
+      // blank line → spacer paragraph for the gap
+      if (trimmed === '') return '<p class="content-gap"></p>'
+      return `<p>${trimmed}</p>`
     })
     .join('\n')
 }
