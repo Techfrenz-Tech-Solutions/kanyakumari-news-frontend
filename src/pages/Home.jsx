@@ -107,7 +107,11 @@ export default function Home() {
       <h1 className="sr-only">Kanyakumari News Today: Latest Nagercoil and District Updates</h1>
       <div className="container-page py-5 space-y-8">
         {homeError ? <ApiErrorState error={homeError} /> : home?.hero?.length ? (
-          <section aria-label="Top news">
+          <section aria-label="Breaking news">
+            <h2 className="text-center text-2xl md:text-3xl font-display font-bold text-ink mb-6 relative">
+              <span className="inline-block px-4 bg-white relative z-10">{t.breaking} {lang === 'EN' ? 'News' : 'செய்தி'}</span>
+              <span className="absolute left-0 right-0 top-1/2 h-px bg-gradient-to-r from-transparent via-primary to-transparent -z-0"></span>
+            </h2>
             <TopNewsGrid articles={home.hero} />
           </section>
         ) : null}
