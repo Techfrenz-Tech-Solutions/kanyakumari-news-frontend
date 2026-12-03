@@ -12,10 +12,8 @@ export default function TopNewsGrid({ articles = [] }) {
   const titleOf   = (a) => lang === 'TA' ? (a.titleTA   || a.title)   : a.title
   const excerptOf = (a) => lang === 'TA' ? (a.excerptTA || a.excerpt) : a.excerpt
 
-  // Show up to 3 articles in the top row
-  const items = articles.slice(0, 3)
-
-  if (items.length === 0) {
+  // Show ALL articles, not just first 3 — grid wraps automatically to next row
+  if (articles.length === 0) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {Array.from({ length: 3 }).map((_, i) => (
@@ -35,7 +33,7 @@ export default function TopNewsGrid({ articles = [] }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {items.map((article) => (
+      {articles.map((article) => (
         <Link
           key={article.id}
           to={`/article/${article.slug}`}
