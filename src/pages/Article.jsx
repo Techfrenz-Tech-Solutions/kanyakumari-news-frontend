@@ -108,7 +108,7 @@ export default function Article() {
         <span className="text-ink line-clamp-1 max-w-xs">{titleOf(article)}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:items-start">
         {/* ── Main article ── */}
         <article className="lg:col-span-2">
           <div className="flex flex-wrap items-center gap-2 mb-3">
