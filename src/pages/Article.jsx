@@ -168,11 +168,11 @@ export default function Article() {
         </article>
 
         {/* ── Sidebar ── */}
-        <aside className="space-y-6 lg:sticky lg:top-5 lg:self-start lg:max-h-[calc(100vh-2.5rem)] lg:overflow-y-auto">
+        <aside className="space-y-6">
           <AdBanner size="rectangle" index={0} />
 
           {related.length > 0 && (
-            <div className="card-surface p-4">
+            <div className="lg:sticky lg:top-5 card-surface p-4">
               <h3 className="font-bold text-sm mb-3 text-ink border-l-4 border-primary pl-3">{t.relatedNews}</h3>
               <ul className="space-y-3">
                 {related.slice(0, 4).map((a) => (
