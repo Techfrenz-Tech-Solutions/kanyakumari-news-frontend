@@ -6,6 +6,7 @@ import AdBanner from '../components/ui/AdBanner.jsx'
 import { useLang } from '../context/LanguageContext.jsx'
 import { usePublicContent } from '../context/PublicContentContext.jsx'
 import HeroSlider from '../components/news/HeroSlider.jsx'
+import TopNewsGrid from '../components/news/TopNewsGrid.jsx'
 import NewsCard from '../components/news/NewsCard.jsx'
 import { ApiErrorState, EmptyState } from '../components/ui/ApiState.jsx'
 
@@ -106,8 +107,8 @@ export default function Home() {
       <h1 className="sr-only">Kanyakumari News Today: Latest Nagercoil and District Updates</h1>
       <div className="container-page py-5 space-y-8">
         {homeError ? <ApiErrorState error={homeError} /> : home?.hero?.length ? (
-          <section aria-label="Breaking news">
-            <HeroSlider articles={home.hero} />
+          <section aria-label="Top news">
+            <TopNewsGrid articles={home.hero} />
           </section>
         ) : null}
 
