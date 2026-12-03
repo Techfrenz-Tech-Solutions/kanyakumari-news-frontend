@@ -168,7 +168,7 @@ export default function Article() {
         </article>
 
         {/* ── Sidebar ── */}
-        <aside className="space-y-6">
+        <aside className="space-y-6 lg:sticky lg:top-5 lg:self-start lg:max-h-[calc(100vh-2.5rem)] lg:overflow-y-auto">
           <AdBanner size="rectangle" index={0} />
 
           {related.length > 0 && (
