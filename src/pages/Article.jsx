@@ -108,7 +108,7 @@ export default function Article() {
         <span className="text-ink line-clamp-1 max-w-xs">{titleOf(article)}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         {/* ── Main article ── */}
         <article className="lg:col-span-2">
           <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -167,12 +167,12 @@ export default function Article() {
 
         </article>
 
-        {/* ── Sidebar ── */}
+        {/* -- Sidebar -- */}
         <aside className="space-y-6">
           <AdBanner size="rectangle" index={0} />
 
           {related.length > 0 && (
-            <div className="lg:sticky lg:top-5 card-surface p-4">
+            <div className="lg:sticky lg:top-36 card-surface p-4">
               <h3 className="font-bold text-sm mb-3 text-ink border-l-4 border-primary pl-3">{t.relatedNews}</h3>
               <ul className="space-y-3">
                 {related.slice(0, 4).map((a) => (
