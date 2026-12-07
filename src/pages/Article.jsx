@@ -54,6 +54,23 @@ export default function Article() {
   const [related,  setRelated]  = useState([])
   const [notFound, setNotFound] = useState(false)
   const [error, setError] = useState(null)
+  const [stickyTop, setStickyTop] = useState(288)
+
+  useEffect(() => {
+    const headerEl = document.getElementById('site-sticky-header')
+    if (!headerEl) return undefined
+    const updateTop = () => {
+      setStickyTop(Math.ceil(headerEl.getBoundingClientRect().height) + 16)
+    }
+    updateTop()
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', updateTop)
+      return () => window.removeEventListener('resize', updateTop)
+    }
+    const observer = new ResizeObserver(updateTop)
+    observer.observe(headerEl)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -108,7 +125,7 @@ export default function Article() {
         <span className="text-ink line-clamp-1 max-w-xs">{titleOf(article)}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:items-start">
         {/* ── Main article ── */}
         <article className="lg:col-span-2">
           <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -171,25 +188,27 @@ export default function Article() {
         <aside className="space-y-6">
           <AdBanner size="rectangle" index={0} />
 
-          {related.length > 0 && (
-            <div className="lg:sticky lg:top-36 card-surface p-4">
-              <h3 className="font-bold text-sm mb-3 text-ink border-l-4 border-primary pl-3">{t.relatedNews}</h3>
-              <ul className="space-y-3">
-                {related.slice(0, 4).map((a) => (
-                  <li key={a.id}>
-                    <Link to={`/article/${a.slug}`} className="flex gap-2 items-start group">
-                      <img src={a.image || IMAGE_FALLBACK} alt={titleOf(a)} className="w-16 h-11 object-cover rounded shrink-0" onError={(e) => { e.currentTarget.src = IMAGE_FALLBACK }} />
-                      <p className="text-xs font-medium leading-snug group-hover:text-primary transition-colors line-clamp-3">
-                        {titleOf(a)}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div className="lg:sticky lg:self-start space-y-6" style={{ top: `${stickyTop}px` }}>
+            {related.length > 0 && (
+              <div className="card-surface p-4">
+                <h3 className="font-bold text-sm mb-3 text-ink border-l-4 border-primary pl-3">{t.relatedNews}</h3>
+                <ul className="space-y-3">
+                  {related.slice(0, 4).map((a) => (
+                    <li key={a.id}>
+                      <Link to={`/article/${a.slug}`} className="flex gap-2 items-start group">
+                        <img src={a.image || IMAGE_FALLBACK} alt={titleOf(a)} className="w-16 h-11 object-cover rounded shrink-0" onError={(e) => { e.currentTarget.src = IMAGE_FALLBACK }} />
+                        <p className="text-xs font-medium leading-snug group-hover:text-primary transition-colors line-clamp-3">
+                          {titleOf(a)}
+                        </p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-          <AdBanner size="rectangle" index={1} />
+            <AdBanner size="rectangle" index={1} />
+          </div>
         </aside>
       </div>
     </div>
